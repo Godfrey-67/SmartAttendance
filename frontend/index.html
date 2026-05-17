@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttendance — Premium Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+    <div class="glow-container">
+        <div class="glow-orb primary-glow"></div>
+        <div class="glow-orb accent-glow"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="logo" onclick="switchView('landing-view')" style="cursor: pointer;">Smart<span>Attendance</span></div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </header>
+
+        <main id="landing-view" class="view active">
+            <div class="hero-section">
+                <span class="badge">V2.0 Core Live</span>
+                <h1>Digital Attendance <br><span class="gradient-text">Engineered for Trust.</span></h1>
+                <p>Eliminate manual paper logs and proxy sheets with real-time, dynamic cryptographic verification. Built mobile-first for modern universities.</p>
+                <div class="action-cluster">
+                    <button class="btn btn-primary" onclick="switchView('login-view')">Login</button>
+                    <button class="btn btn-secondary" onclick="switchView('register-view')">Register</button>
+                </div>
+            </div>
+        </main>
+
+        <section id="login-view" class="view">
+            <div class="auth-card">
+                <h2>Welcome back</h2>
+                <p class="subtitle">Enter your academic credentials to authenticate</p>
+                <div id="login-error" class="alert alert-error hidden"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Academic Email</label>
+                        <input type="email" id="login-email" placeholder="name@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In Securely</button>
+                </form>
+                <p class="auth-footer">New to the platform? <span onclick="switchView('register-view')">Establish account</span></p>
+            </div>
+        </section>
+
+        <section id="register-view" class="view">
+            <div class="auth-card">
+                <h2>Create account</h2>
+                <p class="subtitle">Select your system node role assignment</p>
+                <div id="register-error" class="alert alert-error hidden"></div>
+                <div id="register-success" class="alert alert-success hidden"></div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Legal Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username">System Username</label>
+                        <input type="text" id="reg-username" placeholder="johndoe12" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" placeholder="johndoe@uni.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Secure Password</label>
+                        <input type="password" id="reg-password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-role">Account Node Assignment</label>
+                        <select id="reg-role" onchange="toggleStudentFields()">
+                            <option value="STUDENT">Student Node</option>
+                            <option value="LECTURER">Lecturer Node</option>
+                        </select>
+                    </div>
+                    <div id="student-fields" class="conditional-fields">
+                        <div class="form-group">
+                            <label for="reg-matric">Matriculation Number</label>
+                            <input type="text" id="reg-matric" placeholder="UG/2026/1042">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-dept">Academic Department</label>
+                            <input type="text" id="reg-dept" placeholder="Computer Science">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Provision Account</button>
+                </form>
+                <p class="auth-footer">Possess an account? <span onclick="switchView('login-view')">Authorization gateway</span></p>
+            </div>
+        </section>
+
+        <section id="student-dashboard" class="view">
+            <div class="auth-card" style="max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Student Workspace</h2>
+                    <button class="btn btn-secondary" onclick="logOut()" style="padding: 8px 16px; font-size: 0.85rem;">Revoke Session</button>
+                </div>
+                <p class="subtitle">Cryptographic identity token active</p>
+                <div id="verification-status" class="alert alert-success hidden" style="margin-bottom: 16px;"></div>
+                <div style="background: var(--card-elevated); border: 1px solid var(--border); border-radius: var(--radius-input); margin-bottom: 20px; text-align: center; padding: 24px;">
+                    <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-primary); font-weight: 700; margin-bottom: 8px;">Active Verification Target</div>
+                    <h3 style="font-size: 1.4rem; margin-bottom: 12px;">Scan Lecture QR Code</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Use the developer bypass link below to simulate an instantaneous hardware webcam scan directly from your laptop screen layout.</p>
+                    <div id="reader-wrapper" class="hidden" style="max-width: 350px; margin: 0 auto 20px auto; overflow: hidden; border-radius: 12px; border: 2px solid var(--border);">
+                        <div id="reader" style="width: 100%;"></div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <button id="scanner-action-btn" class="btn btn-primary" onclick="toggleCameraScanner()">Initialize Camera Scanner</button>
+                        <button class="btn btn-secondary" onclick="simulateLaptopCheckIn()" style="background: rgba(79, 70, 229, 0.15); color: var(--brand-primary); border: 1px dashed var(--brand-primary);">
+                            ⚙ Dev Mode: Simulate QR Scan
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background: var(--card-elevated); border: 1px solid var(--border); border-radius: var(--radius-input); padding: 24px; margin-top: 24px;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 16px;">Your Attendance History</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                                    <th style="padding: 12px 8px;">Course Code</th>
+                                    <th style="padding: 12px 8px;">Verification Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-history-table">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lecturer-dashboard" class="view">
+            <div class="auth-card" style="max-width: 600px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Lecturer Console</h2>
+                    <button class="btn btn-secondary" onclick="logOut()" style="padding: 8px 16px; font-size: 0.85rem;">Revoke Session</button>
+                </div>
+                <p class="subtitle">System administrative node initialized</p>
+                <div style="background: var(--card-elevated); border: 1px solid var(--border); border-radius: var(--radius-input); margin-bottom: 20px; padding: 24px;">
+                    <div class="form-group">
+                        <label for="course-select">Select Target Course Unit</label>
+                        <select id="course-select">
+                            <option value="CS-301">CS-301: Cryptography & Security</option>
+                            <option value="CS-305">CS-305: Distributed Systems</option>
+                            <option value="CS-402">CS-402: Artificial Intelligence</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="startBroadcast()" style="background: var(--brand-primary);">Spawn Active Beacon</button>
+                </div>
+                <div id="qr-broadcast-container" class="hidden" style="background: var(--card-elevated); border: 1px solid var(--border); border-radius: var(--radius-input); text-align: center; padding: 32px; margin-top: 24px;">
+                    <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); font-weight: 700; margin-bottom: 16px;">Active Anti-Proxy Synchronization Beacon</div>
+                    <div style="background: #ffffff; padding: 16px; border-radius: 12px; display: inline-block; margin: 0 auto 20px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div id="qrcode"></div>
+                    </div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">
+                        Refreshing security tokens in: <span id="token-countdown" style="color: var(--accent-violet); font-weight: 700; font-family: monospace;">15</span>s
+                    </div>
+                    <div id="session-token-display" style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace; margin-top: 8px; word-break: break-all;"></div>
+                </div>
+
+                <div style="background: var(--card-elevated); border: 1px solid var(--border); border-radius: var(--radius-input); padding: 24px; margin-top: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="font-size: 1.2rem;">Live Session Attendance Roster</h3>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-secondary" onclick="fetchLecturerRoster()" style="padding: 6px 12px; font-size: 0.8rem;">🔄 Force Refresh</button>
+                            <button class="btn btn-primary" onclick="triggerExcelDownload()" style="background: #107C41; padding: 6px 12px; font-size: 0.8rem; border: none;">
+                                📥 Export to Excel
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border); color: var(--text-muted);">
+                                    <th style="padding: 12px 8px;">Student Name</th>
+                                    <th style="padding: 12px 8px;">Email Address</th>
+                                    <th style="padding: 12px 8px;">Checked-In At</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lecturer-roster-table">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>&copy; 2026 SmartAttendance Inc. All rights reserved.</p>
+                <div class="footer-links">
+                    <span>Security Protocol</span> &bull; <span>System Status</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = "   http://127.0.0.1:8000/api/auth";
+        let qrScannerLoop = null;
+        let qrEngineInstance = null;
+        let html5QrcodeScanner = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const retainedToken = localStorage.getItem('user_token');
+            const retainedRole = localStorage.getItem('user_role');
+            if (retainedToken && retainedRole) {
+                if (retainedRole === 'STUDENT') switchView('student-dashboard');
+                if (retainedRole === 'LECTURER') switchView('lecturer-dashboard');
+            }
+        });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            let theme = htmlElement.getAttribute('data-theme');
+            let newTheme = theme === 'light' ? 'dark' : 'light';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            const targetView = document.getElementById(viewId);
+            if (targetView) targetView.classList.add('active');
+            if (viewId !== 'lecturer-dashboard' && qrScannerLoop) clearInterval(qrScannerLoop);
+            if (viewId !== 'student-dashboard') killCameraScanner();
+            
+            if (viewId === 'student-dashboard') fetchStudentHistory();
+            if (viewId === 'lecturer-dashboard') fetchLecturerRoster();
+        }
+
+        function toggleStudentFields() {
+            const role = document.getElementById('reg-role').value;
+            const studentFields = document.getElementById('student-fields');
+            if (role === 'LECTURER') studentFields.classList.add('hidden');
+            else studentFields.classList.remove('hidden');
+        }
+
+        function logOut() {
+            localStorage.removeItem('user_token');
+            localStorage.removeItem('user_role');
+            localStorage.removeItem('user_email');
+            if (qrScannerLoop) clearInterval(qrScannerLoop);
+            killCameraScanner();
+            switchView('landing-view');
+            document.getElementById('login-form').reset();
+        }
+
+        async function fetchNewSessionToken() {
+            const course = document.getElementById('course-select').value;
+            const countdownSpan = document.getElementById('token-countdown');
+            const tokenDisplay = document.getElementById('session-token-display');
+
+            try {
+                const response = await fetch(`${API_BASE}/generate-session/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ course_code: course })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const qrContainer = document.getElementById("qrcode");
+                    qrContainer.innerHTML = "";
+                    
+                    qrEngineInstance = new QRCode(qrContainer, {
+                        text: JSON.stringify({ c: data.course_code, t: data.token }),
+                        width: 200,
+                        height: 200,
+                        colorDark: "#4F46E5",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+
+                    tokenDisplay.textContent = `SHA-256 Hash: ${data.token}`;
+                    let timeLeft = data.expires_in;
+                    countdownSpan.textContent = timeLeft;
+
+                    if (qrScannerLoop) clearInterval(qrScannerLoop);
+                    
+                    qrScannerLoop = setInterval(() => {
+                        timeLeft--;
+                        countdownSpan.textContent = timeLeft;
+                        if (timeLeft <= 0) {
+                            clearInterval(qrScannerLoop);
+                            fetchNewSessionToken();
+                        }
+                    }, 1000);
+                }
+            } catch (err) {
+                console.error("Broadcasting pipeline broken:", err);
+            }
+        }
+
+        function startBroadcast() {
+            document.getElementById('qr-broadcast-container').classList.remove('hidden');
+            fetchNewSessionToken();
+        }
+
+        function toggleCameraScanner() {
+            const wrapper = document.getElementById('reader-wrapper');
+            const btn = document.getElementById('scanner-action-btn');
+
+            if (html5QrcodeScanner) {
+                killCameraScanner();
+            } else {
+                wrapper.classList.remove('hidden');
+                btn.textContent = "Terminate Scanner Module";
+                btn.style.background = "#EF4444"; 
+
+                html5QrcodeScanner = new Html5Qrcode("reader");
+                html5QrcodeScanner.start(
+                    { facingMode: "environment" }, 
+                    { fps: 10, qrbox: { width: 250, height: 250 } },
+                    onQrCodeScanSuccess,
+                    onQrCodeScanFailure
+                ).catch(err => {
+                    console.error("Camera access denied.", err);
+                    alert("Please authorize device camera permissions.");
+                    killCameraScanner();
+                });
+            }
+        }
+
+        function killCameraScanner() {
+            const wrapper = document.getElementById('reader-wrapper');
+            const btn = document.getElementById('scanner-action-btn');
+            if (btn) {
+                btn.textContent = "Initialize Camera Scanner";
+                btn.style.background = "var(--brand-primary)";
+            }
+            if (wrapper) wrapper.classList.add('hidden');
+            if (html5QrcodeScanner) {
+                html5QrcodeScanner.stop().then(() => {
+                    html5QrcodeScanner = null;
+                    document.getElementById('reader').innerHTML = "";
+                }).catch(() => { html5QrcodeScanner = null; });
+            }
+        }
+
+        function onQrCodeScanFailure(error) {}
+
+        async function onQrCodeScanSuccess(decodedText, decodedResult) {
+            killCameraScanner();
+            const statusAlert = document.getElementById('verification-status');
+            statusAlert.classList.add('hidden');
+
+            try {
+                const parsedData = JSON.parse(decodedText);
+                const response = await fetch(`${API_BASE}/verify-attendance/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        course_code: parsedData.c,
+                        token: parsedData.t,
+                        email: localStorage.getItem('user_email')
+                    })
+                });
+
+                const apiResponse = await response.json();
+                statusAlert.classList.remove('hidden');
+
+                if (response.ok) {
+                    statusAlert.className = "alert alert-success";
+                    statusAlert.textContent = `✓ CHECK-IN OK: ${apiResponse.message}`;
+                    fetchStudentHistory();
+                } else {
+                    statusAlert.className = "alert alert-error";
+                    statusAlert.textContent = `✕ REJECTED: ${apiResponse.error}`;
+                }
+            } catch (e) {
+                statusAlert.classList.remove('hidden');
+                statusAlert.className = "alert alert-error";
+                statusAlert.textContent = "✕ INVALID PAYLOAD: QR code formatting unrecognized.";
+            }
+        }
+
+        async function simulateLaptopCheckIn() {
+            const statusAlert = document.getElementById('verification-status');
+            statusAlert.classList.add('hidden');
+            const activeCourse = document.getElementById('course-select').value || 'CS-301';
+            
+            try {
+                const tokenResponse = await fetch(`${API_BASE}/generate-session/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ course_code: activeCourse })
+                });
+                
+                if (!tokenResponse.ok) throw new Error("Could not intercept backend clock.");
+                const tokenData = await tokenResponse.json();
+                
+                const verifyResponse = await fetch(`${API_BASE}/verify-attendance/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        course_code: tokenData.course_code,
+                        token: tokenData.token,
+                        email: localStorage.getItem('user_email') || 'laptop_tester@uni.edu'
+                    })
+                });
+
+                const apiResponse = await verifyResponse.json();
+                statusAlert.classList.remove('hidden');
+
+                if (verifyResponse.ok) {
+                    statusAlert.className = "alert alert-success";
+                    statusAlert.textContent = `✓ SIMULATOR OK: ${apiResponse.message} (Saved to Database)`;
+                    fetchStudentHistory();
+                } else {
+                    statusAlert.className = "alert alert-error";
+                    statusAlert.textContent = `✕ SIMULATOR REJECTED: ${apiResponse.error}`;
+                }
+            } catch (err) {
+                statusAlert.classList.remove('hidden');
+                statusAlert.className = "alert alert-error";
+                statusAlert.textContent = "✕ LINK FAILURE: Simulation engine synchronization broken.";
+            }
+        }
+
+        async function fetchStudentHistory() {
+            const studentEmail = localStorage.getItem('user_email');
+            if (!studentEmail) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/student-history/?email=${encodeURIComponent(studentEmail)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const tableBody = document.getElementById('student-history-table');
+                    tableBody.innerHTML = '';
+
+                    if (data.history.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="2" style="padding:16px; text-align:center; color:var(--text-muted);">No attendance logged yet.</td></tr>`;
+                        return;
+                    }
+
+                    data.history.forEach(row => {
+                        tableBody.innerHTML += `
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 12px 8px; font-weight: 600; color: var(--brand-primary);">${row.course_code}</td>
+                                <td style="padding: 12px 8px; color: var(--text-secondary); font-family: monospace;">${row.timestamp}</td>
+                            </tr>`;
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to compile student timeline history matrix.", err);
+            }
+        }
+
+        async function fetchLecturerRoster() {
+            const activeCourse = document.getElementById('course-select').value;
+            try {
+                const response = await fetch(`${API_BASE}/lecturer-roster/?course_code=${activeCourse}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    const tableBody = document.getElementById('lecturer-roster-table');
+                    tableBody.innerHTML = '';
+
+                    if (data.roster.length === 0) {
+                        tableBody.innerHTML = `<tr><td colspan="3" style="padding:16px; text-align:center; color:var(--text-muted);">No student check-ins detected for this session.</td></tr>`;
+                        return;
+                    }
+
+                    data.roster.forEach(row => {
+                        tableBody.innerHTML += `
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 12px 8px; font-weight: 600;">${row.student_name}</td>
+                                <td style="padding: 12px 8px; color: var(--text-secondary);">${row.student_email}</td>
+                                <td style="padding: 12px 8px; color: var(--brand-primary); font-family: monospace;">${row.timestamp}</td>
+                            </tr>`;
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to compile lecturer running session syncs.", err);
+            }
+        }
+
+        function triggerExcelDownload() {
+            const activeCourse = document.getElementById('course-select').value || 'CS-301';
+            window.location.href = `${API_BASE}/export-excel/?course_code=${activeCourse}`;
+        }
+
+        document.getElementById('course-select').addEventListener('change', fetchLecturerRoster);
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorDiv = document.getElementById('register-error');
+            const successDiv = document.getElementById('register-success');
+            errorDiv.classList.add('hidden'); successDiv.classList.add('hidden');
+
+            const selectedRole = document.getElementById('reg-role').value;
+            const payload = {
+                full_name: document.getElementById('reg-name').value,
+                username: document.getElementById('reg-username').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-password').value,
+                role: selectedRole,
+                matric_number: selectedRole === 'STUDENT' ? (document.getElementById('reg-matric').value || null) : null,
+                department: selectedRole === 'STUDENT' ? (document.getElementById('reg-dept').value || null) : null
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/register/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    successDiv.textContent = "Identity node provisioned successfully. Routing to gateway...";
+                    successDiv.classList.remove('hidden');
+                    setTimeout(() => {
+                        switchView('login-view');
+                        document.getElementById('register-form').reset();
+                        successDiv.classList.add('hidden');
+                    }, 2500);
+                } else {
+                    errorDiv.textContent = Object.values(data).flat().join(' ');
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorDiv.textContent = "Core communications failure.";
+                errorDiv.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.classList.add('hidden');
+            const emailValue = document.getElementById('login-email').value;
+
+            try {
+                const response = await fetch(`${API_BASE}/login/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailValue,
+                        password: document.getElementById('login-password').value
+                    })
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('user_token', data.token);
+                    localStorage.setItem('user_role', data.role);
+                    localStorage.setItem('user_email', emailValue);
+                    
+                    if (data.role === 'STUDENT') switchView('student-dashboard');
+                    else if (data.role === 'LECTURER') switchView('lecturer-dashboard');
+                } else {
+                    errorDiv.textContent = data.error || "Authentication rejected.";
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorDiv.textContent = "Core communications failure.";
+                errorDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

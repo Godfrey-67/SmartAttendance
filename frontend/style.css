@@ -1,0 +1,430 @@
+/* DESIGN SYSTEM LOGICAL TOKENS (Apple x Stripe x Linear Ecosystem) */
+[data-theme="light"] {
+    --bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --card-elevated: #F1F5F9;
+    --border: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --btn-secondary-bg: #FFFFFF;
+    --btn-secondary-text: #0F172A;
+    --btn-secondary-border: #CBD5E1;
+    --btn-secondary-hover: #F8FAFC;
+    --glow-opacity: 0.04;
+}
+
+[data-theme="dark"] {
+    --bg: #0B1020;
+    --card-bg: #111827;
+    --card-elevated: #1A2236;
+    --border: #273244;
+    --text-primary: #E5E7EB;
+    --text-secondary: #9CA3AF;
+    --text-muted: #64748B;
+    --btn-secondary-bg: #1A2236;
+    --btn-secondary-text: #E5E7EB;
+    --btn-secondary-border: #273244;
+    --btn-secondary-hover: #111827;
+    --glow-opacity: 0.15;
+}
+
+:root {
+    --brand-primary: #4F46E5;
+    --brand-hover: #4338CA;
+    --brand-active: #3730A3;
+    --accent-cyan: #22C7F0;
+    --accent-violet: #8B5CF6;
+    
+    /* Semantic Flags */
+    --semantic-success: #10B981;
+    --semantic-warning: #F59E0B;
+    --semantic-error: #EF4444;
+    
+    --radius-card: 16px;
+    --radius-input: 10px;
+    --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* RESET & LAYOUT SYSTEMS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease;
+}
+
+/* HARDWARE-ACCELERATED SaaS GLOW BACKGROUNDS */
+.glow-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.glow-orb {
+    position: absolute;
+    width: 600px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: var(--glow-opacity);
+    transition: opacity 0.4s ease;
+}
+
+.primary-glow {
+    top: -10%;
+    left: -10%;
+    background: linear-gradient(to right, var(--brand-primary), var(--accent-violet));
+}
+
+.accent-glow {
+    top: 20%;
+    right: -10%;
+    background: linear-gradient(to left, var(--accent-cyan), var(--brand-primary));
+}
+
+/* APPLICATION WRAPPER & FLUID CONTAINERS */
+.app-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0 48px 0;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+}
+
+.logo span {
+    color: var(--brand-primary);
+}
+
+/* THEME ACCENT CONTROLLER */
+.theme-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.theme-btn:hover {
+    border-color: var(--brand-primary);
+    transform: scale(1.05);
+}
+
+[data-theme="light"] .sun-icon { display: none; }
+[data-theme="dark"] .moon-icon { display: none; }
+
+.theme-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* VIEW ARCHITECTURE & TRANSITIONS */
+.view {
+    display: none;
+    width: 100%;
+    margin: auto;
+}
+
+.view.active {
+    display: block;
+    animation: swiftViewTransition 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* DESIGN REGION 1: RESPONSIVE LANDING HERO */
+.hero-section {
+    text-align: center;
+    max-width: 680px;
+    margin: 40px auto;
+}
+
+.badge {
+    background: var(--card-elevated);
+    border: 1px solid var(--border);
+    color: var(--brand-primary);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+/* Stripe/Linear Advanced Multitone Gradient */
+.gradient-text {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--accent-violet) 50%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+.action-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* DESIGN REGION 2: COMPONENT CARDS (AUTHENTICATION NODE) */
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 32px 24px;
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.auth-card h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+
+/* INPUT FORM FRAMEWORKS */
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--card-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+input:focus, select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* BUTTON ENGINE */
+.btn {
+    padding: 14px 28px;
+    border-radius: var(--radius-input);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: var(--brand-primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--brand-hover);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    background: var(--brand-active);
+}
+
+.btn-secondary {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--btn-secondary-border);
+    color: var(--btn-secondary-text);
+}
+
+.btn-secondary:hover {
+    background: var(--btn-secondary-hover);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.auth-footer span {
+    color: var(--brand-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* CONDITIONAL TRANSITIONS */
+.conditional-fields {
+    max-height: 500px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.conditional-fields.hidden {
+    max-height: 0;
+    margin-bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ALERTS & STATE NOTIFICATIONS */
+.alert {
+    padding: 14px 16px;
+    border-radius: var(--radius-input);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--semantic-error);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--semantic-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* RESPONSIVE LAYOUT MATRIX */
+@media (min-width: 768px) {
+    .action-cluster {
+        flex-direction: row;
+        max-width: 100%;
+        justify-content: center;
+    }
+    
+    .auth-card {
+        padding: 40px;
+    }
+}
+
+/* SYSTEM SECURE FOOTER */
+.app-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 48px 0 24px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-links span {
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.footer-links span:hover {
+    color: var(--brand-primary);
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+    }
+}
+
+/* GRAPHICS ANIMATION MATRIX */
+@keyframes swiftViewTransition {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
